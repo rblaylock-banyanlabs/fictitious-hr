@@ -1,0 +1,122 @@
+import { 
+  Employee, 
+  Department, 
+  CareerEvent, 
+  Certification, 
+  PerformanceReview, 
+  Organization 
+} from './types';
+
+export const SEED_ORGANIZATION: Organization = {
+  id: 'org_meridian',
+  name: 'Meridian Technologies',
+  industry: 'Software & Cloud Services',
+  founded: '2018',
+};
+
+export const SEED_DEPARTMENTS: Department[] = [
+  { id: 'dept_engineering', name: 'Engineering', managerId: 'emp_002' },
+  { id: 'dept_product', name: 'Product', managerId: 'emp_006' },
+  { id: 'dept_marketing', name: 'Marketing', managerId: 'emp_001' },
+  { id: 'dept_operations', name: 'Operations', managerId: 'emp_010' },
+];
+
+export const SEED_EMPLOYEES: Employee[] = [
+  {
+    id: 'emp_001',
+    haloId: 'halo_0x7a3b...',
+    firstName: 'Jordan',
+    lastName: 'Rivera',
+    email: 'jordan.rivera@meridiantech.io',
+    avatarUrl: null,
+    departmentId: 'dept_marketing',
+    currentTitle: 'Marketing Manager',
+    currentLevel: 'Manager',
+    startDate: '2024-03-15T00:00:00Z',
+    status: 'active',
+    createdAt: '2024-03-15T00:00:00Z',
+    updatedAt: '2026-02-01T00:00:00Z',
+  },
+  {
+    id: 'emp_002',
+    haloId: null,
+    firstName: 'Alex',
+    lastName: 'Chen',
+    email: 'alex.chen@meridiantech.io',
+    avatarUrl: null,
+    departmentId: 'dept_engineering',
+    currentTitle: 'Director of Engineering',
+    currentLevel: 'Director',
+    startDate: '2023-01-10T00:00:00Z',
+    status: 'active',
+    createdAt: '2023-01-10T00:00:00Z',
+    updatedAt: '2025-12-15T00:00:00Z',
+  },
+  {
+    id: 'emp_003',
+    haloId: 'halo_0x9e2f...',
+    firstName: 'Priya',
+    lastName: 'Sharma',
+    email: 'priya.sharma@meridiantech.io',
+    avatarUrl: null,
+    departmentId: 'dept_engineering',
+    currentTitle: 'Cloud Engineer',
+    currentLevel: 'Senior',
+    startDate: '2024-06-01T00:00:00Z',
+    status: 'active',
+    createdAt: '2024-06-01T00:00:00Z',
+    updatedAt: '2026-01-20T00:00:00Z',
+  },
+  {
+    id: 'emp_005',
+    haloId: null,
+    firstName: 'Marcus',
+    lastName: 'Johnson',
+    email: 'marcus.johnson@meridiantech.io',
+    avatarUrl: null,
+    departmentId: 'dept_engineering',
+    currentTitle: 'Software Engineer',
+    currentLevel: 'IC2',
+    startDate: '2023-08-20T00:00:00Z',
+    status: 'active',
+    createdAt: '2023-08-20T00:00:00Z',
+    updatedAt: '2025-11-05T00:00:00Z',
+  },
+];
+
+export const SEED_CAREER_EVENTS: CareerEvent[] = [
+  {
+    id: 'evt_001',
+    employeeId: 'emp_001',
+    type: 'promotion',
+    title: 'Promoted to Marketing Manager',
+    description: 'Recognized for outstanding Q4 campaign performance',
+    metadata: {
+      previousTitle: 'Marketing Specialist',
+      newTitle: 'Marketing Manager',
+      previousLevel: 'IC3',
+      newLevel: 'Manager',
+      effectiveDate: '2026-02-01T00:00:00Z',
+    },
+    occurredAt: '2026-02-01T00:00:00Z',
+    verificationStatus: 'verified',
+    haloTransactionHash: '0xabc123...',
+    createdAt: '2026-02-01T00:00:00Z',
+  },
+  {
+    id: 'evt_002',
+    employeeId: 'emp_003',
+    type: 'certification',
+    title: 'Earned AWS Solutions Architect Associate',
+    description: 'Passed AWS certification exam',
+    metadata: {
+      certificationName: 'AWS Solutions Architect Associate',
+      issuingBody: 'Amazon Web Services',
+      certificationId: 'AWS-12345',
+    },
+    occurredAt: '2025-06-15T00:00:00Z',
+    verificationStatus: 'verified',
+    haloTransactionHash: '0xdef456...',
+    createdAt: '2025-06-15T00:00:00Z',
+  },
+];

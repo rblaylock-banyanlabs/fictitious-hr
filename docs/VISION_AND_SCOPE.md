@@ -47,13 +47,13 @@ FakeHR solves this by providing:
 
 ### 4.1 Goals
 
-| # | Goal | Success Metric |
-|---|------|----------------|
-| G1 | Provide a realistic HR API surface for HALO to consume | HALO can query and verify employee events via REST |
-| G2 | Enable live demo manipulation of employee data | Presenter can create events in < 30 seconds via dashboard |
-| G3 | Support the core HALO verification event types | Promotions, certifications, role changes, performance reviews |
-| G4 | Seed believable demo data out of the box | 10–15 employees across 3–4 departments with event histories |
-| G5 | Deploy quickly and cheaply on Firebase | Full deployment in < 1 hour, zero ongoing cost at demo scale |
+| #   | Goal                                                   | Success Metric                                                |
+| --- | ------------------------------------------------------ | ------------------------------------------------------------- |
+| G1  | Provide a realistic HR API surface for HALO to consume | HALO can query and verify employee events via REST            |
+| G2  | Enable live demo manipulation of employee data         | Presenter can create events in < 30 seconds via dashboard     |
+| G3  | Support the core HALO verification event types         | Promotions, certifications, role changes, performance reviews |
+| G4  | Seed believable demo data out of the box               | 10–15 employees across 3–4 departments with event histories   |
+| G5  | Deploy quickly and cheaply on Firebase                 | Full deployment in < 1 hour, zero ongoing cost at demo scale  |
 
 ### 4.2 Non-Goals
 
@@ -63,16 +63,17 @@ FakeHR solves this by providing:
 - **No** integration with real HRIS platforms (Workday, BambooHR, etc.)
 - **No** mobile-responsive design required (desktop demo tool only)
 - **No** multi-tenancy — single organization context
+- **Note**: Basic Firebase Analytics is included for demo usage tracking.
 
 ---
 
 ## 5. Target Users
 
-| User | Context |
-|------|---------|
-| **HALO Developer** | Hits the FakeHR API during development to test verification flows |
-| **Demo Presenter** | Uses the dashboard to create/modify data during live demos |
-| **Investor / Stakeholder** | Observes the demo — sees a "real" HR system feeding data to HALO |
+| User                       | Context                                                           |
+| -------------------------- | ----------------------------------------------------------------- |
+| **HALO Developer**         | Hits the FakeHR API during development to test verification flows |
+| **Demo Presenter**         | Uses the dashboard to create/modify data during live demos        |
+| **Investor / Stakeholder** | Observes the demo — sees a "real" HR system feeding data to HALO  |
 
 ---
 
@@ -213,47 +214,47 @@ All endpoints return JSON. All timestamps are ISO 8601. Authentication is via `x
 
 #### Employees
 
-| Method | Path | Description |
-|--------|------|-------------|
-| `GET` | `/api/employees` | List all employees (supports `?department=` filter) |
-| `GET` | `/api/employees/:id` | Get employee by ID |
-| `POST` | `/api/employees` | Create new employee |
-| `PATCH` | `/api/employees/:id` | Update employee |
+| Method  | Path                 | Description                                         |
+| ------- | -------------------- | --------------------------------------------------- |
+| `GET`   | `/api/employees`     | List all employees (supports `?department=` filter) |
+| `GET`   | `/api/employees/:id` | Get employee by ID                                  |
+| `POST`  | `/api/employees`     | Create new employee                                 |
+| `PATCH` | `/api/employees/:id` | Update employee                                     |
 
 #### Career Events (HALO Integration Surface)
 
-| Method | Path | Description |
-|--------|------|-------------|
-| `GET` | `/api/employees/:id/events` | List career events for employee |
-| `GET` | `/api/events/:eventId` | Get single event by ID |
-| `POST` | `/api/employees/:id/events` | Create new career event |
-| `GET` | `/api/events/verify/:eventId` | **HALO verification endpoint** — returns event data for on-chain validation |
-| `PATCH` | `/api/events/:eventId/status` | Update verification status (called by HALO after chain confirmation) |
+| Method  | Path                          | Description                                                                 |
+| ------- | ----------------------------- | --------------------------------------------------------------------------- |
+| `GET`   | `/api/employees/:id/events`   | List career events for employee                                             |
+| `GET`   | `/api/events/:eventId`        | Get single event by ID                                                      |
+| `POST`  | `/api/employees/:id/events`   | Create new career event                                                     |
+| `GET`   | `/api/events/verify/:eventId` | **HALO verification endpoint** — returns event data for on-chain validation |
+| `PATCH` | `/api/events/:eventId/status` | Update verification status (called by HALO after chain confirmation)        |
 
 #### Certifications
 
-| Method | Path | Description |
-|--------|------|-------------|
-| `GET` | `/api/employees/:id/certifications` | List certifications for employee |
+| Method | Path                                | Description                                     |
+| ------ | ----------------------------------- | ----------------------------------------------- |
+| `GET`  | `/api/employees/:id/certifications` | List certifications for employee                |
 | `POST` | `/api/employees/:id/certifications` | Add certification (also creates a Career Event) |
 
 #### Performance Reviews
 
-| Method | Path | Description |
-|--------|------|-------------|
-| `GET` | `/api/employees/:id/reviews` | List performance reviews |
+| Method | Path                         | Description                                 |
+| ------ | ---------------------------- | ------------------------------------------- |
+| `GET`  | `/api/employees/:id/reviews` | List performance reviews                    |
 | `POST` | `/api/employees/:id/reviews` | Create review (also creates a Career Event) |
 
 #### Departments
 
-| Method | Path | Description |
-|--------|------|-------------|
-| `GET` | `/api/departments` | List all departments |
+| Method | Path               | Description          |
+| ------ | ------------------ | -------------------- |
+| `GET`  | `/api/departments` | List all departments |
 
 #### Seed Data
 
-| Method | Path | Description |
-|--------|------|-------------|
+| Method | Path        | Description                     |
+| ------ | ----------- | ------------------------------- |
 | `POST` | `/api/seed` | Reset and re-seed all demo data |
 
 ### 7.3 Verification Endpoint Detail
@@ -309,13 +310,13 @@ The admin dashboard is a **minimal, functional UI** for managing demo data. It i
 
 ### 8.1 Pages
 
-| Page | Purpose |
-|------|---------|
-| **Dashboard Home** | Overview — employee count, recent events, quick actions |
-| **Employee List** | Table of all employees with search/filter by department |
-| **Employee Detail** | Full profile with event timeline, certs, reviews |
-| **Create Event** | Form to create a new career event for an employee |
-| **Seed Data Manager** | One-click reset to default seed data |
+| Page                  | Purpose                                                 |
+| --------------------- | ------------------------------------------------------- |
+| **Dashboard Home**    | Overview — employee count, recent events, quick actions |
+| **Employee List**     | Table of all employees with search/filter by department |
+| **Employee Detail**   | Full profile with event timeline, certs, reviews        |
+| **Create Event**      | Form to create a new career event for an employee       |
+| **Seed Data Manager** | One-click reset to default seed data                    |
 
 ### 8.2 Dashboard Interactions
 
@@ -347,18 +348,19 @@ FakeHR ships with a curated seed dataset that tells a compelling demo story.
 
 ### 9.2 Departments
 
-| Department | Head |
-|------------|------|
-| Engineering | Alex Chen |
-| Product | Samira Patel |
-| Marketing | Jordan Rivera |
-| Operations | Casey Kim |
+| Department  | Head          |
+| ----------- | ------------- |
+| Engineering | Alex Chen     |
+| Product     | Samira Patel  |
+| Marketing   | Jordan Rivera |
+| Operations  | Casey Kim     |
 
 ### 9.3 Featured Employee Narratives
 
 Each seed employee has a curated event history that demonstrates a specific growth arc:
 
 **Jordan Rivera** — The Promotion Story
+
 - Hired as Marketing Coordinator (2024)
 - Earned Google Analytics certification (2024)
 - Promoted to Marketing Specialist (2025)
@@ -366,6 +368,7 @@ Each seed employee has a curated event history that demonstrates a specific grow
 - Promoted to Marketing Manager (2026)
 
 **Priya Sharma** — The Certification Path
+
 - Hired as Junior Developer (2024)
 - Earned AWS Cloud Practitioner (2024)
 - Earned AWS Solutions Architect Associate (2025)
@@ -373,6 +376,7 @@ Each seed employee has a curated event history that demonstrates a specific grow
 - Earned Kubernetes Administrator (2026)
 
 **Marcus Johnson** — The Career Pivot
+
 - Hired as Customer Support Rep (2023)
 - Completed internal "Intro to Engineering" program (2024)
 - Role changed to Junior Developer (2024)
@@ -385,15 +389,16 @@ These narratives give the demo presenter concrete, relatable stories to walk thr
 
 ## 10. Tech Stack
 
-| Layer | Technology | Rationale |
-|-------|-----------|-----------|
-| **Framework** | Next.js 15 (App Router) | Modern React framework, API routes built-in |
-| **Hosting** | Firebase Hosting | Free tier, fast deploys, custom domain support |
-| **Database** | Firestore | Serverless, real-time capable, zero config |
-| **API Layer** | Next.js Route Handlers | Co-located with the app, no separate server needed |
-| **UI Components** | shadcn/ui + Tailwind CSS | Rapid development, clean defaults |
-| **Auth** | Static API Key | Demo only — no real auth needed |
-| **Deployment** | Firebase CLI | Single command deploy |
+| Layer             | Technology               | Rationale                                          |
+| ----------------- | ------------------------ | -------------------------------------------------- |
+| **Framework**     | Next.js 15 (App Router)  | Modern React framework, API routes built-in        |
+| **Hosting**       | Firebase Hosting         | Free tier, fast deploys, custom domain support     |
+| **Database**      | Firestore                | Serverless, real-time capable, zero config         |
+| **API Layer**     | Next.js Route Handlers   | Co-located with the app, no separate server needed |
+| **Analytics**     | Firebase Analytics       | Client-side tracking for demo engagement           |
+| **UI Components** | shadcn/ui + Tailwind CSS | Rapid development, clean defaults                  |
+| **Auth**          | Static API Key           | Demo only — no real auth needed                    |
+| **Deployment**    | Firebase CLI             | Single command deploy                              |
 
 ---
 
@@ -538,15 +543,15 @@ FakeHR is complete when:
 
 ## 16. Timeline Estimate
 
-| Phase | Duration | Deliverable |
-|-------|----------|-------------|
-| Setup & Scaffolding | 2–3 hours | Next.js + Firebase + Firestore + shadcn/ui wired up |
-| Data Model & Seed Data | 2–3 hours | Types, Firestore schema, seed script |
-| API Routes | 3–4 hours | All REST endpoints functional |
-| Dashboard UI | 4–6 hours | All pages and forms working |
-| HALO Integration Testing | 2–3 hours | End-to-end verification flow confirmed |
-| Polish & Deploy | 1–2 hours | Final cleanup, Firebase deploy |
-| **Total** | **~14–21 hours** | Production-ready demo tool |
+| Phase                    | Duration         | Deliverable                                         |
+| ------------------------ | ---------------- | --------------------------------------------------- |
+| Setup & Scaffolding      | 2–3 hours        | Next.js + Firebase + Firestore + shadcn/ui wired up |
+| Data Model & Seed Data   | 2–3 hours        | Types, Firestore schema, seed script                |
+| API Routes               | 3–4 hours        | All REST endpoints functional                       |
+| Dashboard UI             | 4–6 hours        | All pages and forms working                         |
+| HALO Integration Testing | 2–3 hours        | End-to-end verification flow confirmed              |
+| Polish & Deploy          | 1–2 hours        | Final cleanup, Firebase deploy                      |
+| **Total**                | **~14–21 hours** | Production-ready demo tool                          |
 
 ---
 
@@ -592,11 +597,11 @@ FakeHR is complete when:
 
 ## Appendix B: Glossary
 
-| Term | Definition |
-|------|-----------|
-| **HALO** | Decentralized endorsement platform using Ethereum smart contracts to verify professional achievements |
-| **Career Event** | Any verifiable professional milestone (promotion, certification, review, etc.) |
-| **Verification** | The process of HALO querying FakeHR to confirm a career event is legitimate before writing it on-chain |
-| **Endorsement** | An on-chain record confirming a career event, permanently stored on Ethereum |
-| **HMAC Signature** | A cryptographic hash used to verify the integrity of verification API responses |
-| **Seed Data** | Pre-loaded fictional employee data for demo purposes |
+| Term               | Definition                                                                                             |
+| ------------------ | ------------------------------------------------------------------------------------------------------ |
+| **HALO**           | Decentralized endorsement platform using Ethereum smart contracts to verify professional achievements  |
+| **Career Event**   | Any verifiable professional milestone (promotion, certification, review, etc.)                         |
+| **Verification**   | The process of HALO querying FakeHR to confirm a career event is legitimate before writing it on-chain |
+| **Endorsement**    | An on-chain record confirming a career event, permanently stored on Ethereum                           |
+| **HMAC Signature** | A cryptographic hash used to verify the integrity of verification API responses                        |
+| **Seed Data**      | Pre-loaded fictional employee data for demo purposes                                                   |
