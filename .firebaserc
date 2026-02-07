@@ -1,5 +1,7 @@
 {
-  "projects": {},
+  "projects": {
+    "default": "fake-hr-7797f"
+  },
   "targets": {},
   "etags": {}
 }

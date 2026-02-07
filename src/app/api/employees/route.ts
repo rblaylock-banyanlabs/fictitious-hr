@@ -3,9 +3,14 @@ import { db } from '@/lib/firebase';
 import { validateApiKey } from '@/lib/api-key';
 
 export async function GET(request: Request) {
+  const authError = validateApiKey(request as any);
+  if (authError) return authError;
+
   const { searchParams } = new URL(request.url);
   const departmentId = searchParams.get('department');
   const status = searchParams.get('status');
+  const email = searchParams.get('email');
+  const haloId = searchParams.get('haloId');
 
   try {
     let query = db.collection('employees');
@@ -15,6 +20,12 @@ export async function GET(request: Request) {
     }
     if (status) {
       query = query.where('status', '==', status) as any;
+    }
+    if (email) {
+      query = query.where('email', '==', email) as any;
+    }
+    if (haloId) {
+      query = query.where('haloId', '==', haloId) as any;
     }
 
     const snapshot = await query.get();

@@ -12,6 +12,7 @@ import {
   ShieldCheck,
 } from "lucide-react";
 import { notFound } from "next/navigation";
+import { CreateEventDialog } from "@/components/create-event-dialog";
 
 export const dynamic = "force-dynamic";
 
@@ -89,6 +90,9 @@ export default async function EmployeeDetailPage({
             )}
           </div>
         </div>
+        <div className="flex flex-col gap-2">
+          <CreateEventDialog employee={employee} />
+        </div>
       </div>
 
       <Tabs defaultValue="timeline" className="w-full">
@@ -104,25 +108,64 @@ export default async function EmployeeDetailPage({
           <EventTimeline events={events} />
         </TabsContent>
         <TabsContent value="details">
-          <Card className="border-none shadow-premium bg-card/40 backdrop-blur-sm">
+          <Card className="border-none shadow-2xl bg-slate-900 border-white/10">
             <CardHeader>
-              <CardTitle>Employee Information</CardTitle>
+              <CardTitle className="text-white">Employee Information</CardTitle>
             </CardHeader>
-            <CardContent className="space-y-4">
-              <div className="grid grid-cols-2 gap-4">
+            <CardContent className="space-y-6">
+              <div className="grid grid-cols-2 gap-8">
                 <div>
-                  <label className="text-xs font-bold uppercase text-muted-foreground tracking-wider">
+                  <label className="text-xs font-bold uppercase text-slate-400 tracking-wider">
+                    Full Name
+                  </label>
+                  <p className="mt-1 text-white font-medium">
+                    {employee.firstName} {employee.lastName}
+                  </p>
+                </div>
+                <div>
+                  <label className="text-xs font-bold uppercase text-slate-400 tracking-wider">
+                    Email Address
+                  </label>
+                  <p className="mt-1 text-white font-medium">
+                    {employee.email}
+                  </p>
+                </div>
+                <div>
+                  <label className="text-xs font-bold uppercase text-slate-400 tracking-wider">
                     Department
                   </label>
-                  <p className="mt-1">
+                  <p className="mt-1 text-white font-medium capitalize">
                     {employee.departmentId.replace("dept_", "")}
                   </p>
                 </div>
                 <div>
-                  <label className="text-xs font-bold uppercase text-muted-foreground tracking-wider">
+                  <label className="text-xs font-bold uppercase text-slate-400 tracking-wider">
+                    Current Level
+                  </label>
+                  <p className="mt-1 text-white font-medium">
+                    {employee.currentLevel}
+                  </p>
+                </div>
+                <div>
+                  <label className="text-xs font-bold uppercase text-slate-400 tracking-wider">
+                    Start Date
+                  </label>
+                  <p className="mt-1 text-white font-medium">
+                    {format(new Date(employee.startDate), "MMMM dd, yyyy")}
+                  </p>
+                </div>
+                <div>
+                  <label className="text-xs font-bold uppercase text-slate-400 tracking-wider">
                     Status
                   </label>
-                  <p className="mt-1 capitalize">{employee.status}</p>
+                  <Badge
+                    variant={
+                      employee.status === "active" ? "default" : "secondary"
+                    }
+                    className={`mt-1 capitalize ${employee.status === "active" ? "bg-emerald-500/20 text-emerald-400 border-emerald-500/30" : ""}`}
+                  >
+                    {employee.status}
+                  </Badge>
                 </div>
               </div>
             </CardContent>

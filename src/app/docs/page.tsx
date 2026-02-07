@@ -17,10 +17,10 @@ export default function DocsPage() {
       desc: "Get employee details",
     },
     {
-      method: "GET",
-      path: "/api/events/verify/[eventId]",
-      desc: "HALO Verification Endpoint",
-      badge: "Critical",
+      method: "POST",
+      path: "/api/events/[eventId]/verify-halo",
+      desc: "Submit validation to HALO API",
+      badge: "External",
     },
     {
       method: "POST",
@@ -30,7 +30,8 @@ export default function DocsPage() {
     {
       method: "PATCH",
       path: "/api/events/[eventId]/status",
-      desc: "Update verification status",
+      desc: "Webhook: Update verification status",
+      badge: "Inbound",
     },
   ];
 
@@ -113,13 +114,18 @@ export default function DocsPage() {
           HALO Verification Flow
         </h3>
         <p className="text-sm text-muted-foreground leading-relaxed">
-          When a career event is triggered, HALO queries the{" "}
-          <code className="text-blue-400">/verify/[eventId]</code> endpoint.
-          FakeHR returns a payload containing the event data, organization
-          metadata, and a cryptographically signed
-          <code className="text-blue-400">signature</code> using HMAC-SHA256.
-          This ensures the data has not been tampered with before it is written
-          on-chain by the HALO platform.
+          FakeHR supports a <strong>Push-based</strong> verification model. When
+          a career milestone is verified by HR, FakeHR constructs a validation
+          request matching the{" "}
+          <code className="text-blue-400">
+            HALO External Integration API v1.0
+          </code>
+          and submits it to HALO's{" "}
+          <code className="text-blue-400">/api/v1/validations</code> endpoint.
+          Once the user approves the validation in their HALO profile, the
+          status is updated back in FakeHR via the
+          <code className="text-blue-400">PATCH /status</code> webhook, and the
+          event is permanently anchored to the blockchain.
         </p>
       </div>
     </div>

@@ -1,11 +1,15 @@
 import { NextResponse } from 'next/server';
 import { db } from '@/lib/firebase';
 import { signPayload } from '@/lib/verification';
+import { validateApiKey, withCors } from '@/lib/api-key';
 
 export async function GET(
   request: Request,
   { params }: { params: Promise<{ eventId: string }> }
 ) {
+  const authError = validateApiKey(request as any);
+  if (authError) return authError;
+
   const { eventId } = await params;
 
   try {
@@ -21,11 +25,12 @@ export async function GET(
     const employeeDoc = await db.collection('employees').doc(event.employeeId).get();
     const employee = { id: employeeDoc.id, ...employeeDoc.data() } as any;
     
-    // For demo simplicity, returning a mock organization
-    const organization = {
-      id: 'org_meridian',
-      name: 'Meridian Technologies'
-    };
+    // Fetch organization from Firestore
+    const orgSnapshot = await db.collection('organizations').limit(1).get();
+    const orgDoc = orgSnapshot.docs[0];
+    const organization = orgDoc 
+      ? { id: orgDoc.id, name: orgDoc.data().name }
+      : { id: 'org_meridian', name: 'Meridian Technologies' }; // fallback
 
     const payload = {
       verified: true,
@@ -42,10 +47,11 @@ export async function GET(
 
     const signature = signPayload(payload);
 
-    return NextResponse.json({
+    const response = NextResponse.json({
       ...payload,
       signature
     });
+    return withCors(response);
 
   } catch (error: any) {
     console.error('Verification API Error:', error);

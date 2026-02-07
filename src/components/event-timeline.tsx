@@ -1,5 +1,8 @@
+"use client";
+
 import { CareerEvent } from "@/lib/types";
 import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
 import { format } from "date-fns";
 import {
   ArrowUpCircle,
@@ -9,7 +12,12 @@ import {
   Star,
   CheckCircle2,
   Clock,
+  ShieldCheck,
+  Loader2,
 } from "lucide-react";
+import { useState } from "react";
+import { toast } from "sonner";
+import { useRouter } from "next/navigation";
 
 const eventIcons: Record<string, any> = {
   promotion: ArrowUpCircle,
@@ -32,6 +40,34 @@ interface EventTimelineProps {
 }
 
 export function EventTimeline({ events }: EventTimelineProps) {
+  const [verifying, setVerifying] = useState<string | null>(null);
+  const router = useRouter();
+
+  const handleVerify = async (event: CareerEvent) => {
+    setVerifying(event.id);
+    try {
+      const res = await fetch(`/api/events/${event.id}/verify-halo`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "x-api-key": "demo-api-key-2026",
+        },
+      });
+
+      if (res.ok) {
+        toast.success("Verification request submitted to HALO!");
+        router.refresh();
+      } else {
+        const error = await res.json();
+        toast.error(error.error?.message || "Failed to submit verification");
+      }
+    } catch (err) {
+      toast.error("An error occurred during verification");
+    } finally {
+      setVerifying(null);
+    }
+  };
+
   return (
     <div className="space-y-8 relative before:absolute before:inset-0 before:left-5 before:w-px before:bg-border/60 before:content-['']">
       {events.map((event) => {
@@ -45,46 +81,65 @@ export function EventTimeline({ events }: EventTimelineProps) {
             </div>
             <div className="flex flex-col gap-1">
               <div className="flex items-center justify-between gap-4">
-                <h4 className="text-sm font-bold tracking-tight">
+                <h4 className="text-sm font-bold tracking-tight text-white">
                   {event.title}
                 </h4>
-                <time className="text-[10px] font-mono text-muted-foreground uppercase">
+                <time className="text-[10px] font-mono text-slate-400 uppercase">
                   {format(new Date(event.occurredAt), "MMM dd, yyyy")}
                 </time>
               </div>
-              <p className="text-sm text-muted-foreground leading-relaxed">
+              <p className="text-sm text-slate-400 leading-relaxed">
                 {event.description}
               </p>
 
-              <div className="flex items-center gap-3 mt-2">
-                <Badge
-                  variant="outline"
-                  className={`text-[10px] font-bold px-1.5 py-0 uppercase tracking-wider
-                    ${
-                      event.verificationStatus === "verified"
-                        ? "border-green-500/50 text-green-600 bg-green-50"
-                        : event.verificationStatus === "pending"
-                          ? "border-amber-500/50 text-amber-600 bg-amber-50"
-                          : "border-red-500/50 text-red-600 bg-red-50"
-                    }`}
-                >
-                  {event.verificationStatus === "verified" ? (
-                    <span className="flex items-center gap-1">
-                      <CheckCircle2 className="h-2.5 w-2.5" />
-                      Verified
-                    </span>
-                  ) : (
-                    <span className="flex items-center gap-1">
-                      <Clock className="h-2.5 w-2.5" />
-                      {event.verificationStatus}
+              <div className="flex items-center justify-between gap-3 mt-2">
+                <div className="flex items-center gap-3">
+                  <Badge
+                    variant="outline"
+                    className={`text-[10px] font-bold px-1.5 py-0 uppercase tracking-wider
+                      ${
+                        event.verificationStatus === "verified"
+                          ? "border-emerald-500/30 text-emerald-400 bg-emerald-500/10"
+                          : event.verificationStatus === "pending"
+                            ? "border-amber-500/30 text-amber-400 bg-amber-500/10"
+                            : "border-rose-500/30 text-rose-400 bg-rose-500/10"
+                      }`}
+                  >
+                    {event.verificationStatus === "verified" ? (
+                      <span className="flex items-center gap-1">
+                        <CheckCircle2 className="h-2.5 w-2.5" />
+                        Verified
+                      </span>
+                    ) : (
+                      <span className="flex items-center gap-1">
+                        <Clock className="h-2.5 w-2.5" />
+                        {event.verificationStatus}
+                      </span>
+                    )}
+                  </Badge>
+
+                  {event.haloTransactionHash && (
+                    <span className="text-[10px] font-mono text-muted-foreground truncate max-w-[120px]">
+                      tx: {event.haloTransactionHash.substring(0, 10)}...
                     </span>
                   )}
-                </Badge>
+                </div>
 
-                {event.haloTransactionHash && (
-                  <span className="text-[10px] font-mono text-muted-foreground truncate max-w-[120px]">
-                    tx: {event.haloTransactionHash.substring(0, 10)}...
-                  </span>
+                {event.verificationStatus === "pending" && (
+                  <Button
+                    size="sm"
+                    variant="ghost"
+                    onClick={() => handleVerify(event)}
+                    disabled={verifying === event.id}
+                    className="h-7 text-[10px] font-bold uppercase tracking-wider text-blue-400 hover:text-blue-300 hover:bg-blue-500/10 gap-1.5"
+                  >
+                    {verifying === event.id ? (
+                      <Loader2 className="h-3.5 w-3.5 animate-spin" />
+                    ) : (
+                      <ShieldCheck className="h-3.5 w-3.5" />
+                    )}
+                    Verify on HALO
+                  </Button>
                 )}
               </div>
             </div>

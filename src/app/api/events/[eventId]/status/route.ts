@@ -1,6 +1,6 @@
 import { NextResponse } from 'next/server';
 import { db } from '@/lib/firebase';
-import { validateApiKey } from '@/lib/api-key';
+import { validateApiKey, withCors } from '@/lib/api-key';
 
 export async function PATCH(
   request: Request,
@@ -20,7 +20,7 @@ export async function PATCH(
       updatedAt: new Date().toISOString()
     });
 
-    return NextResponse.json({ data: { success: true } });
+    return withCors(NextResponse.json({ data: { success: true } }));
   } catch (error: any) {
     return NextResponse.json({ error: { code: 'INTERNAL_ERROR', message: error.message } }, { status: 500 });
   }
