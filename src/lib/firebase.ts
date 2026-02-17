@@ -11,19 +11,45 @@ function initializeFirebase() {
 
     if (serviceAccountJson && serviceAccountJson !== '{}') {
       try {
-        // Handle potential quoting issues in env vars
-        const sanitizedJson = serviceAccountJson.trim().replace(/^'|'$/g, '');
-        serviceAccount = JSON.parse(sanitizedJson);
-      } catch (e) {
-        console.error('Failed to parse FIREBASE_SERVICE_ACCOUNT_KEY JSON:', e);
+        let cleaned = serviceAccountJson.trim();
+        
+        // Stage 1: Strip outer wrapper quotes
+        if ((cleaned.startsWith('"') && cleaned.endsWith('"')) || 
+            (cleaned.startsWith("'") && cleaned.endsWith("'"))) {
+          cleaned = cleaned.slice(1, -1);
+        }
+
+        // Stage 2: Recursive Unescape
+        // We replace escaped quotes until there are no more, handles multiple escaping layers
+        let prevCleaned = "";
+        while (cleaned !== prevCleaned && cleaned.includes('\\"')) {
+          prevCleaned = cleaned;
+          cleaned = cleaned.replace(/\\"/g, '"');
+        }
+        
+        // Stage 3: Normalize common mistakes in stringify-then-paste
+        cleaned = cleaned.replace(/\\\\"/g, '"');
+
+        console.log('Final unescaped string starts with:', cleaned.substring(0, 30));
+        serviceAccount = JSON.parse(cleaned);
+        console.log('Firebase Service Account parsed successfully.');
+      } catch (e: any) {
+        console.error('Firebase Service Account Parsing Failed:', e.message);
+        // Emergency Fallback: If it's still failing, try to parse the raw string directly
+        try {
+           serviceAccount = JSON.parse(serviceAccountJson);
+        } catch (finalError) {
+           console.error('CRITICAL: All attempts to initialize Firebase Admin failed.');
+        }
       }
     } 
 
     if (serviceAccount && serviceAccount.private_key) {
-      // Fix for private key newline characters in environment variables
-      // We handle both literal \n and real newlines
+      // Fix for private key newline characters
       if (typeof serviceAccount.private_key === 'string') {
-        serviceAccount.private_key = serviceAccount.private_key.replace(/\\n/g, '\n');
+        serviceAccount.private_key = serviceAccount.private_key
+          .replace(/\\n/g, '\n')
+          .replace(/\\\\n/g, '\n');
       }
 
       initializeApp({
@@ -32,14 +58,17 @@ function initializeFirebase() {
       });
       console.log('Firebase Admin initialized with service account key');
     } else {
-      // Try to initialize with default credentials (ADC)
+      console.warn('No valid service account key found. Falling back to default credentials (ADC).');
+      if (process.env.NODE_ENV === 'development') {
+        console.log('Environment Hint: Ensure FIREBASE_SERVICE_ACCOUNT_KEY is correctly set in .env.local');
+      }
+      
       initializeApp({
         projectId: projectId,
       });
-      console.log('Firebase Admin initialized with default credentials');
     }
-  } catch (error) {
-    console.error('Error initializing Firebase Admin:', error);
+  } catch (error: any) {
+    console.error('Error during Firebase initialization:', error.message);
   }
 }
 
